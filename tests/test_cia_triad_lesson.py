@@ -14,6 +14,7 @@ import textwrap
 from pathlib import Path
 
 import pytest
+from wikitext import nav_text
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "docs" / "wiki"
@@ -99,7 +100,7 @@ def test_the_blast_radius_lesson_is_named_in_plain_text_not_linked():
 
 
 def test_the_lesson_is_registered_everywhere():
-    nav = (WIKI / "_nav.yaml").read_text(encoding="utf-8")
+    nav = nav_text(WIKI)
     assert f"page: {NAME}," in nav and 'status: "draft"' in nav.split(f"page: {NAME},")[1].split("\n")[0]
     for special in ("Contents.md", "Reading-Order.md"):
         assert f"{NAME}.md" in (WIKI / special).read_text(encoding="utf-8"), special
